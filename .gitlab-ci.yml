@@ -3,7 +3,9 @@
 # Stages: validate → plan → apply (manual on main) → destroy
 # ─────────────────────────────────────────────────────────────
 
-image: hashicorp/terraform:1.7   # Official Terraform Docker image
+image:
+  name: hashicorp/terraform:1.7
+  entrypoint: [""]   # Official Terraform Docker image
 
 variables:
   TF_ROOT: "${CI_PROJECT_DIR}"  # Terraform files at repo root
