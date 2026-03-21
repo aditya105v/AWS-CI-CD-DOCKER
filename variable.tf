@@ -44,11 +44,11 @@ variable "instance_type" {
   default     = "t2.micro" # Free-tier eligible
 }
 
-variable "public_key_material" {
-  description = "SSH public key content (~/.ssh/id_rsa.pub)"
-  type        = string
-  sensitive   = true
-}
+#variable "public_key_material" {
+#  description = "SSH public key content (~/.ssh/id_rsa.pub)"
+#  type        = string
+#  sensitive   = true
+#}
 
 variable "allowed_ssh_cidr" {
   description = "Your IP for SSH access (use x.x.x.x/32 for single IP)"
