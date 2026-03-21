@@ -112,7 +112,6 @@ resource "aws_security_group" "ec2_sg" {
     cidr_blocks = [var.allowed_ssh_cidr]
   }
 
-  # HTTP (nginx)
   ingress {
     description = "HTTP - Nginx"
     from_port   = 80
@@ -121,7 +120,7 @@ resource "aws_security_group" "ec2_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  # HTTPS
+
   ingress {
     description = "HTTPS"
     from_port   = 443
