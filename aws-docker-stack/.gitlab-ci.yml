@@ -1,0 +1,92 @@
+# ─────────────────────────────────────────────────────────────
+# GitLab CI/CD Pipeline: Terraform → AWS
+# Stages: validate → plan → apply (manual on main) → destroy
+# ─────────────────────────────────────────────────────────────
+
+image: hashicorp/terraform:1.7   # Official Terraform Docker image
+
+variables:
+  TF_ROOT: "${CI_PROJECT_DIR}"  # Terraform files at repo root
+  TF_IN_AUTOMATION: "true"     # Disables interactive prompts
+
+cache:
+  paths:
+    - "${TF_ROOT}/.terraform"  # Cache provider downloads between jobs
+
+stages:
+  - validate
+  - plan
+  - apply
+  - destroy
+
+# ── Shared setup run before every job ─────────────────────────
+before_script:
+  - cd "${TF_ROOT}"
+  - terraform init
+      -backend-config="bucket=${TF_STATE_BUCKET}"
+      -reconfigure
+      -input=false
+
+# ──────────────────────────────────────────────────────────────
+# STAGE 1: Validate syntax & formatting
+# Runs on every push to every branch
+# ──────────────────────────────────────────────────────────────
+validate:
+  stage: validate
+  script:
+    - terraform validate
+    - terraform fmt -check -recursive
+  allow_failure: false
+
+# ──────────────────────────────────────────────────────────────
+# STAGE 2: Plan — show what WILL change (no resources created)
+# Runs on every push; saves plan as artifact for apply stage
+# ──────────────────────────────────────────────────────────────
+plan:
+  stage: plan
+  script:
+    - terraform plan
+        -input=false
+        -out=tfplan
+  artifacts:
+    name: "tfplan-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - "${TF_ROOT}/tfplan"
+    expire_in: 1 week
+  dependencies:
+    - validate
+
+# ──────────────────────────────────────────────────────────────
+# STAGE 3: Apply — actually deploy to AWS
+# Only runs on the main branch, requires manual trigger (safety!)
+# ──────────────────────────────────────────────────────────────
+apply:
+  stage: apply
+  script:
+    - terraform apply -input=false tfplan
+  dependencies:
+    - plan
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual                         # Click ▶ button in GitLab UI
+      allow_failure: false
+  environment:
+    name: production
+    url: "https://aws.amazon.com/console"
+
+# ──────────────────────────────────────────────────────────────
+# STAGE 4: Destroy — tear down ALL infrastructure
+# Manual only, main branch only — use with caution!
+# ──────────────────────────────────────────────────────────────
+destroy:
+  stage: destroy
+  script:
+    - terraform destroy -auto-approve -input=false
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  environment:
+    name: production
+    action: stop
+
+
