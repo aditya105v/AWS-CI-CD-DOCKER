@@ -1,0 +1,1 @@
+TF_STATE_BUCKET = gitlab-tf-state-aditya
