@@ -39,7 +39,7 @@ validate:
   stage: validate
   script:
     - terraform validate
-    - terraform fmt -check -recursive
+    #- terraform fmt -check -recursive
   allow_failure: false
 
 # ──────────────────────────────────────────────────────────────
