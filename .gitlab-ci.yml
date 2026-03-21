@@ -22,10 +22,7 @@ stages:
 # ── Shared setup run before every job ─────────────────────────
 before_script:
   - cd "${TF_ROOT}"
-  - terraform init
-      -backend-config="bucket=${TF_STATE_BUCKET}"
-      -reconfigure
-      -input=false
+  - terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -reconfigure -input=false
 
 # ──────────────────────────────────────────────────────────────
 # STAGE 1: Validate syntax & formatting
