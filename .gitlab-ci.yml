@@ -11,6 +11,7 @@ variables:
   TF_ROOT: "${CI_PROJECT_DIR}"  # Terraform files at repo root
   TF_IN_AUTOMATION: "true"     # Disables interactive prompts
   TF_STATE_BUCKET: "gitlab-tf-state-aditya"
+  PUBLIC_KEY: 
 
 cache:
   paths:
