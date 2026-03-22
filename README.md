@@ -199,7 +199,7 @@ Every push triggers this pipeline automatically:
 
 ```
 ┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
-│  ✅ validate  │───▶│  🔍  plan    │───▶│  🚀  apply   │───▶│ 💣  destroy  │
+│  ✅ validate  ───▶  🔍  plan      ───▶  🚀  apply    ───▶  💣  destroy  
 │              │    │              │    │              │    │              │
 │ Checks HCL   │    │ Shows what   │    │ MANUAL ONLY  │    │ MANUAL ONLY  │
 │ syntax &     │    │ will change  │    │ Deploys to   │    │ Tears down   │
