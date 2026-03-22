@@ -101,7 +101,6 @@ resource "aws_route_table_association" "public_1" {
 resource "aws_key_pair" "main" {
   key_name   = "${var.project}-key"
   public_key = var.public_key_material
-
  tags = local.common_tags
 }
 
