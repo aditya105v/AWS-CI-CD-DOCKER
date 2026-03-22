@@ -27,7 +27,8 @@ resource "aws_instance" "main" {
 
   # Prevent accidental replacement when user_data changes
   lifecycle {
-    ignore_changes = [user_data, ami]
+    ignore_changes = [ami]
+    #ignore_changes = [user_data, ami]
   }
 
   metadata_options {

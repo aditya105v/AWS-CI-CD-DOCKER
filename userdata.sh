@@ -7,7 +7,8 @@
 set -euxo pipefail
 exec > /var/log/userdata.log 2>&1
 
-PROJECT="${project}"
+#PROJECT="${project}"
+PROJECT="docker-stack"
 
 echo "===== [$PROJECT] Starting bootstrap at $(date) ====="
 
