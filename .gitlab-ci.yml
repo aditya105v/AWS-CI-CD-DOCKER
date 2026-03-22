@@ -80,15 +80,15 @@ apply:
 # STAGE 4: Destroy — tear down ALL infrastructure
 # Manual only, main branch only — use with caution!
 # ──────────────────────────────────────────────────────────────
-#destroy:
-#  stage: destroy
-#  script:
-#    - terraform destroy -auto-approve -input=false
-#  rules:
-#    - if: '$CI_COMMIT_BRANCH == "main"'
-#      when: manual
-#  environment:
-#    name: production
-#    action: stop
+destroy:
+  stage: destroy
+  script:
+    - terraform destroy -auto-approve -input=false
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  environment:
+    name: production
+    action: stop
 
 
